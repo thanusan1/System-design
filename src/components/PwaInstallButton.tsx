@@ -10,6 +10,24 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
 }
 
+let pendingInstallPrompt: InstallPromptEvent | null = null
+const installPromptListeners = new Set<(event: InstallPromptEvent | null) => void>()
+const appInstalledListeners = new Set<() => void>()
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (event: Event) => {
+    event.preventDefault()
+    pendingInstallPrompt = event as InstallPromptEvent
+    installPromptListeners.forEach((listener) => listener(pendingInstallPrompt))
+  })
+
+  window.addEventListener('appinstalled', () => {
+    pendingInstallPrompt = null
+    installPromptListeners.forEach((listener) => listener(null))
+    appInstalledListeners.forEach((listener) => listener())
+  })
+}
+
 type InstallPlatform = 'ios' | 'android' | 'desktop'
 
 function isStandalone() {
@@ -37,22 +55,18 @@ export function PwaInstallButton() {
   useEffect(() => {
     setInstalled(isStandalone())
     setPlatform(getInstallPlatform())
-
-    const handleInstallPrompt = (event: Event) => {
-      event.preventDefault()
-      setInstallPrompt(event as InstallPromptEvent)
-    }
     const handleAppInstalled = () => {
       setInstalled(true)
-      setInstallPrompt(null)
       setShowInstructions(false)
     }
 
-    window.addEventListener('beforeinstallprompt', handleInstallPrompt)
-    window.addEventListener('appinstalled', handleAppInstalled)
+    const syncInstallPrompt = (event: InstallPromptEvent | null) => setInstallPrompt(event)
+    installPromptListeners.add(syncInstallPrompt)
+    appInstalledListeners.add(handleAppInstalled)
+    syncInstallPrompt(pendingInstallPrompt)
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleInstallPrompt)
-      window.removeEventListener('appinstalled', handleAppInstalled)
+      installPromptListeners.delete(syncInstallPrompt)
+      appInstalledListeners.delete(handleAppInstalled)
     }
   }, [])
 
@@ -63,6 +77,8 @@ export function PwaInstallButton() {
     }
 
     const prompt = installPrompt
+    pendingInstallPrompt = null
+    installPromptListeners.forEach((listener) => listener(null))
     setInstallPrompt(null)
     try {
       await prompt.prompt()
@@ -80,7 +96,7 @@ export function PwaInstallButton() {
     ? 'In Safari, tap Share, then choose Add to Home Screen.'
     : platform === 'android'
       ? 'Open your browser menu, then tap Install app or Add to Home screen.'
-      : 'In Chrome or Edge, use the install icon in the address bar or choose Install app from the browser menu.'
+      : 'Chrome did not provide a one-click install prompt in this tab. Click the install icon beside the address bar, or open the browser menu and choose Install app.'
 
   return <>
     <button
