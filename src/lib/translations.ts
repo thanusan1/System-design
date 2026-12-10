@@ -2,6 +2,14 @@ export type Locale = 'en' | 'ta'
 
 const baseTamil: Record<string, string> = {
   Academy: 'கல்விக்கூடம்',
+  'Download App': 'செயலியைப் பதிவிறக்கவும்',
+  'Install System Design Academy': 'System Design Academy-ஐ நிறுவவும்',
+  'Add the app to your device for quick access from your home screen or desktop.': 'முகப்புத் திரை அல்லது டெஸ்க்டாப்பிலிருந்து விரைவாக அணுக இந்தச் செயலியை உங்கள் சாதனத்தில் சேர்க்கவும்.',
+  'In Safari, tap Share, then choose Add to Home Screen.': 'Safari-யில் Share-ஐத் தட்டி, Add to Home Screen என்பதைத் தேர்ந்தெடுக்கவும்.',
+  'Open your browser menu, then tap Install app or Add to Home screen.': 'உலாவி மெனுவைத் திறந்து, Install app அல்லது Add to Home screen என்பதைத் தட்டவும்.',
+  'In Chrome or Edge, use the install icon in the address bar or choose Install app from the browser menu.': 'Chrome அல்லது Edge-இல் முகவரிப் பட்டியிலுள்ள நிறுவு குறியைப் பயன்படுத்தவும் அல்லது உலாவி மெனுவில் Install app என்பதைத் தேர்ந்தெடுக்கவும்.',
+  'Close install instructions': 'நிறுவல் வழிமுறைகளை மூடு',
+  'Got it': 'சரி',
   'Mark lesson complete': 'பாடத்தை முடித்ததாகக் குறிக்கவும்',
   'Mark lesson incomplete': 'பாடத்தை முடிக்காததாகக் குறிக்கவும்',
   'Completed': 'முடிக்கப்பட்டது',

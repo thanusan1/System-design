@@ -5,6 +5,7 @@ import { BookOpen, Menu, Search, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { allLessons, caseStudies, categories, lessonHref } from '@/lib/curriculum'
 import { ThemeToggle } from './ThemeToggle'
+import { PwaInstallButton } from './PwaInstallButton'
 import { useLanguage } from './LanguageProvider'
 import { translate as t } from '@/lib/translations'
 
@@ -44,6 +45,7 @@ export function Header() {
           <button onClick={() => setSearch(true)} className="ml-auto flex h-10 shrink-0 items-center gap-2 rounded-md border bg-[var(--surface)] px-2.5 text-sm text-[var(--muted)] sm:px-3 lg:ml-4" aria-label={t('Search lessons', locale)}>
             <Search size={16} /><span className="hidden sm:inline">{t('Search', locale)}</span><kbd className="hidden rounded border px-1.5 text-[11px] md:inline">⌘ K</kbd>
           </button>
+          <PwaInstallButton />
           <button onClick={() => setLocale(locale === 'en' ? 'ta' : 'en')} className="h-10 shrink-0 rounded-md border bg-[var(--surface)] px-2 text-xs font-bold text-[var(--blue)] sm:px-3 sm:text-sm" aria-label={locale === 'en' ? 'தமிழில் படிக்கவும்' : 'Read in English'}>{locale === 'en' ? 'தமிழ்' : 'English'}</button>
           <ThemeToggle />
           <button onClick={() => setMenu(!menu)} className="grid size-10 place-items-center rounded-md border lg:hidden" aria-label={t('Toggle navigation', locale)}>{menu ? <X size={19} /> : <Menu size={19} />}</button>

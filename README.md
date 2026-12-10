@@ -25,6 +25,7 @@ System Design Academy turns architecture concepts into a structured, practical l
 - **English and Tamil reading**, with a site-wide language switch and selection-based Tamil translation for lesson text.
 - **Personal study progress**, with per-lesson completion and text highlights saved in browser local storage.
 - **Responsive reading tools**, including mobile-friendly layouts, a table of contents, reading progress, quizzes, and previous/next lesson navigation.
+- **Installable PWA support**, with home-screen icons, offline access to previously opened pages, and an offline fallback page.
 - **Light mode by default**, with a theme toggle and remembered preference.
 
 ## Learning path
@@ -69,6 +70,8 @@ pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the site. The development server reloads as you edit files.
+
+The service worker is registered in production builds. To test installation and offline behavior locally, build and run the production server, then open the site at `http://localhost:3000` (localhost is treated as a secure context by browsers).
 
 ### Available commands
 

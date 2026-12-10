@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#155eef">
+    <title>You're offline | System Design Academy</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { display: grid; min-height: 100vh; margin: 0; place-items: center; background: #f7f8fa; color: #101828; }
+      main { width: min(34rem, calc(100% - 3rem)); padding: 2rem; border: 1px solid #dfe4ea; border-radius: 1rem; background: #fff; }
+      h1 { margin-top: 0; color: #0b1f3a; }
+      p { line-height: 1.65; }
+      a { display: inline-block; margin-top: .5rem; color: #155eef; font-weight: 700; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0b1019; color: #e8edf5; }
+        main { border-color: #263348; background: #111827; }
+        h1 { color: #eef4ff; }
+        a { color: #6ea1ff; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You're offline</h1>
+      <p>This page isn't saved on this device yet. Reconnect to the internet and open it once to make it available offline.</p>
+      <p>Previously opened pages may still be available from your browser history.</p>
+      <a href="/">Try the home page again</a>
+    </main>
+  </body>
+</html>
