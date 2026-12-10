@@ -1,4 +1,5 @@
 import type { Category, Topic } from './curriculum'
+import type { Locale } from './translations'
 
 const specials: Record<string, { definition: string; example: string; diagram: string }> = {
   DNS: {
@@ -28,9 +29,55 @@ const specials: Record<string, { definition: string; example: string; diagram: s
   },
 }
 
-export function lessonContent(topic: Topic, category: Category) {
+export function lessonContent(topic: Topic, category: Category, locale: Locale = 'en') {
   const special = specials[topic.title]
   const definition = special?.definition ?? `${topic.title} is a ${category.title.toLowerCase()} concept used to make software systems more predictable, maintainable, scalable, or reliable. It defines a clear way to organize responsibility and reason about trade-offs.`
+  if (locale === 'ta') {
+    const tamilSpecials: Record<string, { definition: string; example: string }> = {
+      DNS: {
+        definition: 'DNS (Domain Name System) என்பது மனிதர்கள் படிக்கக்கூடிய இணையதளப் பெயர்களை IP முகவரிகளாக மாற்றும் பெயரிடும் அமைப்பு.',
+        example: 'உலாவி academy.example என்ற முகவரியைத் திறக்கும்போது, DNS resolver அதன் பதிவுகளைத் தேடி சரியான சேவையக முகவரியைக் கண்டறிகிறது.',
+      },
+      'Load Balancing': {
+        definition: 'Load Balancing என்பது வரும் கோரிக்கைகளை ஆரோக்கியமாக இயங்கும் பல சேவை நிகழ்வுகளுக்குப் பகிர்ந்தளிக்கும் முறை.',
+        example: 'ஒரு பொது API, கோரிக்கைகளை மூன்று stateless application சேவையகங்களுக்கு பகிர்ந்தளிக்கிறது.',
+      },
+      Caching: {
+        definition: 'Caching என்பது மீண்டும் தேவைப்படும் தரவை வேகமான சேமிப்பில் வைத்திருந்து, அடுத்த கோரிக்கைகளின் செயலாக்க நேரத்தைக் குறைக்கும் முறை.',
+        example: 'ஒரு பொருள் சேவை அடிக்கடி பார்க்கப்படும் பதிவுகளை Redis-ல் குறுகிய காலத்திற்கு வைத்திருக்கிறது.',
+      },
+      'CAP Theorem': {
+        definition: 'CAP கோட்பாட்டின்படி, வலையமைப்புப் பிரிவு ஏற்பட்டபோது பகிர்ந்தளிக்கப்பட்ட தரவு அமைப்பு ஒத்திசைவான பதில்களுக்கும் கிடைப்புத்தன்மைக்கும் இடையே தேர்வு செய்ய வேண்டும்.',
+        example: 'பிரதி சேவையகங்கள் ஒருங்கிணைக்க முடியாதபோது வங்கி ledger ஒரு எழுதுதலை மறுக்கலாம்; சமூக ஊடக எண்ணிக்கை பின்னர் ஒத்திசைக்க அனுமதிக்கலாம்.',
+      },
+      'Database Replication': {
+        definition: 'Database Replication என்பது கிடைப்புத்தன்மை, வாசிப்பு அளவாக்கம் அல்லது பேரிடர் மீட்புக்காக பல முனைகளில் தரவின் பிரதிகளை பராமரிப்பது.',
+        example: 'ஒரு பயன்பாடு முதன்மை PostgreSQL தரவுத்தளத்தில் எழுதுகிறது; அறிக்கை வாசிப்புகளை replicas கையாளுகின்றன.',
+      },
+    }
+    const localized = tamilSpecials[topic.title]
+    const tamilDefinition = localized?.definition ?? `${topic.title} என்பது ${category.title} பகுதியில் பயன்படும் ஒரு முக்கிய கருத்து. மென்பொருள் அமைப்பை நம்பகமாகவும் பராமரிக்க எளிதாகவும் அளவாக்கக் கூடியதாகவும் அமைக்க இது உதவுகிறது.`
+    return {
+      definition: tamilDefinition,
+      example: localized?.example ?? `ஒரு இணையக் கடையில் checkout செயல்முறையை நினைத்துப் பாருங்கள். ${topic.title} பயன்படுத்தும்போது, குழு பொறுப்பு, கோளாறு நேர நடத்தை, அளவிடக்கூடிய வரம்புகள் ஆகியவற்றை முன்கூட்டியே வரையறுக்கிறது.`,
+      diagram: special?.diagram ?? `flowchart LR\nClient["பயனர் கோரிக்கை"] --> Entry["${topic.title} எல்லை"]\nEntry --> Logic["செயலாக்கம் / கொள்கை"]\nLogic --> Data[("தரவு அல்லது சார்பு சேவை")]\nData --> Logic\nLogic --> Client`,
+      easy: `${tamilDefinition} எளிமையாகச் சொன்னால், அமைப்பின் ஒரு பகுதி எவ்வாறு நடக்க வேண்டும் என்பதைப் பொறியாளர்கள் ஒரே விதமாகப் புரிந்துகொள்ள இது உதவுகிறது. சாதாரண நேரத்தில் மட்டுமல்லாமல், அதிகச் சுமை, கோளாறு, தயாரிப்பு மாற்றம் ஆகிய நேரங்களிலும் என்ன நடக்கும் என்பதைப் புரிந்துகொள்வது அவசியம்.`,
+      importance: `${topic.title} முக்கியமானது; ஏனெனில் உற்பத்தி அமைப்புகள் CPU, நினைவகம், வலையமைப்பு திறன் மற்றும் பொறியியல் நேரம் போன்ற வரம்புகளுக்குள் இயங்குகின்றன. தெளிவான வடிவமைப்பு எதிர்பாராத சிக்கல்களைக் குறைத்து, கோளாறுகளை கண்டறியவும் அமைப்பை பாதுகாப்பாக மாற்றவும் உதவுகிறது.`,
+      workflow: [
+        'பயனர் செய்யும் செயலைத் தொடக்கமாகக் கொண்டு எதிர்பார்க்கப்படும் முடிவை வரையறுக்கவும்.',
+        'முடிவு அல்லது தரவுக்குப் பொறுப்பான கூறை அடையாளம் காணவும்.',
+        'சாதாரண கோரிக்கைப் பாதையையும் ஒவ்வொரு வலையமைப்பு எல்லையையும் விவரிக்கவும்.',
+        'தாமதம், செயலாக்க அளவு, ஒத்திசைவு மற்றும் செலவுக்கான வரம்புகளை அமைக்கவும்.',
+        'Timeout, மீள்முயற்சி, கண்காணிப்பு மற்றும் பாதுகாப்பான தோல்வி முறையைத் திட்டமிடவும்.',
+        'உற்பத்தி தரவின் அடிப்படையில் முடிவை அளந்து வடிவமைப்பை மேம்படுத்தவும்.',
+      ],
+      advantages: ['பொறுப்புகளுக்குத் தெளிவான எல்லையை உருவாக்குகிறது', 'அளவாக்கம் மற்றும் கோளாறுகளைப் புரிந்துகொள்ள உதவுகிறது', 'செயல்பாட்டு பொறுப்பைத் தெளிவாக்குகிறது'],
+      disadvantages: ['வடிவமைப்பு மற்றும் செயல்பாட்டு சிக்கலை அதிகரிக்கலாம்', 'தேவைகள் தெரியுமுன் மிகையாக வடிவமைக்கப்படலாம்', 'எல்லா இடங்களுக்கும் பொருந்தும் ஒரே பதிலை வழங்காது'],
+      useWhen: [`${topic.title} தீர்க்கும் தேவையை அளவிட முடியும்`, 'செயல்பாட்டு செலவை குழு புரிந்திருக்கிறது', 'எளிய வடிவமைப்பு நம்பகத்தன்மை அல்லது அளவாக்கத் தேவையை நிறைவேற்றவில்லை'],
+      avoidWhen: ['கூடுதல் கூறால் அளவிடக்கூடிய பயன் இல்லாத சிறிய அமைப்பு', 'கூடுதல் கூறுகளை இயக்கும் திறன் குழுவிடம் இல்லை', 'எதிர்கால வளர்ச்சி பற்றிய ஊகத்தை மட்டுமே அடிப்படையாகக் கொண்ட வடிவமைப்பு'],
+      mistakes: ['தேவைகளை வரையறுக்கும் முன் தொழில்நுட்பத்தைத் தேர்வு செய்தல்', 'கோளாறு மற்றும் மீட்பு பாதைகளைப் புறக்கணித்தல்', 'ஒரு தயாரிப்பையே முழுக் கட்டமைப்பாகக் கருதுதல்', 'சராசரியை மட்டும் மேம்படுத்தி மிகைத் தாமதத்தைப் புறக்கணித்தல்'],
+    }
+  }
   return {
     definition,
     example: special?.example ?? `Imagine an online store applying ${topic.title.toLowerCase()} while processing checkout. The team defines ownership, failure behavior, and measurable limits before adding infrastructure.`,

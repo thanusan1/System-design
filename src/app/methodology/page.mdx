@@ -1,37 +1,8 @@
+import { MethodologyContent } from '@/components/MethodologyContent'
+
 export const metadata = {
   title: 'Learning Methodology',
   description: 'How System Design Academy turns architecture principles into practical engineering skill.',
 }
 
-<main className="container-shell max-w-3xl py-14 prose-copy">
-  <p className="eyebrow">Learning methodology</p>
-  <h1 className="mt-4 text-4xl font-extrabold sm:text-5xl">Learn by tracing real behavior</h1>
-  <p className="mt-5 text-lg text-[var(--muted)]">
-    System design is not a collection of product names. It is the practice of turning requirements into explicit
-    boundaries, data flows, guarantees, and operational decisions.
-  </p>
-
-  ## The lesson pattern
-
-  Every lesson starts with a plain-English definition. It then follows one request through the architecture,
-  names the important guarantees, and shows where the design can fail. Advantages are always paired with costs.
-
-  ## The case study pattern
-
-  Case studies begin with requirements and clearly labeled capacity assumptions. Only then do they introduce APIs,
-  data models, components, scaling strategies, security controls, and recovery plans.
-
-  ## How to practice
-
-  1. Explain the concept without using a vendor name.
-  2. Draw one normal request and one failure path.
-  3. State the consistency and latency expectations.
-  4. Name the simplest viable design.
-  5. Identify the evidence that would justify additional complexity.
-
-  ## Accuracy and scope
-
-  The academy distinguishes durable principles from vendor-specific behavior. Capacity figures in design exercises
-  are assumptions, not claims about private production systems. Technology-specific behavior should be validated
-  against current official documentation before implementation.
-</main>
+<MethodologyContent />

@@ -31,9 +31,15 @@ html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); }
 ::selection { background: #c7d7fe; color: #102a56; }
 
+:root { --user-highlight-bg: #fde68a; --user-highlight-text: #172554; }
+html.dark { --user-highlight-bg: #75560b; --user-highlight-text: #fff4c2; }
+
 @layer base {
   body { font-family: var(--font-sans), ui-sans-serif, system-ui; font-size: 16px; line-height: 1.65; }
   h1, h2, h3, h4 { font-family: var(--font-display), var(--font-sans), sans-serif; color: var(--navy); letter-spacing: -0.025em; }
+  :lang(ta) main, :lang(ta) footer { overflow-wrap: anywhere; }
+  :lang(ta) body { font-family: "Noto Sans Tamil", Latha, var(--font-sans), sans-serif; }
+  :lang(ta) h1, :lang(ta) h2, :lang(ta) h3, :lang(ta) h4 { font-family: "Noto Sans Tamil", Latha, var(--font-display), sans-serif; letter-spacing: 0; line-height: 1.3; }
   button, a { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 38%, transparent); outline-offset: 2px; }
 }
