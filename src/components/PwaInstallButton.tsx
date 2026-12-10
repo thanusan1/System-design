@@ -10,19 +10,26 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>
 }
 
-let pendingInstallPrompt: InstallPromptEvent | null = null
+declare global {
+  interface Window {
+    __sdaPwaInstallPrompt?: InstallPromptEvent | null
+  }
+}
+
+let pendingInstallPrompt: InstallPromptEvent | null =
+  typeof window === 'undefined' ? null : window.__sdaPwaInstallPrompt ?? null
 const installPromptListeners = new Set<(event: InstallPromptEvent | null) => void>()
 const appInstalledListeners = new Set<() => void>()
 
 if (typeof window !== 'undefined') {
-  window.addEventListener('beforeinstallprompt', (event: Event) => {
-    event.preventDefault()
-    pendingInstallPrompt = event as InstallPromptEvent
+  window.addEventListener('sda-pwa-install-prompt', () => {
+    pendingInstallPrompt = window.__sdaPwaInstallPrompt ?? null
     installPromptListeners.forEach((listener) => listener(pendingInstallPrompt))
   })
 
   window.addEventListener('appinstalled', () => {
     pendingInstallPrompt = null
+    window.__sdaPwaInstallPrompt = null
     installPromptListeners.forEach((listener) => listener(null))
     appInstalledListeners.forEach((listener) => listener())
   })
@@ -78,6 +85,7 @@ export function PwaInstallButton() {
 
     const prompt = installPrompt
     pendingInstallPrompt = null
+    window.__sdaPwaInstallPrompt = null
     installPromptListeners.forEach((listener) => listener(null))
     setInstallPrompt(null)
     try {
